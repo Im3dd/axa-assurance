@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contactez AXA ASSURANCE TAMARIS - Devis et Informations</title>
+    <meta name="description" content="Contactez directement Votre Agence pour toutes vos questions, demandes de devis ou pour prendre rendez-vous. Retrouvez nos coordonnées et notre adresse.">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Styles spécifiques à la page Contact */
+        .contact-content-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+            justify-content: center;
+        }
+        .contact-info, .contact-form-container {
+            flex: 1; /* Prendra une part égale de l'espace disponible */
+            min-width: 320px; /* Largeur minimale pour éviter un trop petit affichage */
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            text-align: left;
+        }
+        .contact-info h2, .contact-form-container h2 {
+            text-align: left;
+            margin-top: 0;
+            color: #004A8F;
+        }
+        .contact-info p {
+            margin-bottom: 15px;
+            text-align: left;
+            max-width: none;
+        }
+        .contact-info p strong {
+            color: #FF7F00;
+        }
+        .contact-info ul {
+            list-style: none;
+            padding: 0;
+            margin-top: 20px;
+        }
+        .contact-info ul li {
+            margin-bottom: 10px;
+            font-size: 1.05rem;
+            color: #555;
+        }
+        .contact-info ul li i { /* Pour des icônes si vous en ajoutez (ex: Font Awesome) */
+            margin-right: 10px;
+            color: #0066CC;
+        }
+
+        .map-container {
+            margin-top: 60px;
+            text-align: center;
+            max-width: 1200px;
+            margin-left: auto;
+            margin-right: auto;
+            padding: 0 20px;
+        }
+        .map-container iframe {
+            width: 100%;
+            height: 450px;
+            border: 0;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        }
+
+        /* Réutilisation des styles de formulaire de la page devis */
+        .form-group {
+            margin-bottom: 20px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #555;
+        }
+        .form-group input[type="text"],
+        .form-group input[type="email"],
+        .form-group input[type="tel"],
+        .form-group textarea {
+            width: calc(100% - 20px);
+            padding: 12px;
+            border: 1px solid #DDD;
+            border-radius: 5px;
+            font-size: 1rem;
+            box-sizing: border-box;
+        }
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+        .form-group input[type="submit"] {
+            width: auto;
+            margin: 30px auto 0 auto;
+            display: block;
+            cursor: pointer;
+            border: none;
+            /* Utilise les styles de btn-primary */
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <nav>
+            <div class="logo">
+                <img src="logo AXA.png" alt="AXA ASSURANCE TAMARIS Logo" style="width: 100px;">
+              </div>
+            <a href="index.html" class="logo">AXA ASSURANCE TAMARIS</a>
+            <ul>
+                <li><a href="index.html">Accueil</a></li>
+                <li><a href="about.html">À propos de nous</a></li>
+                <li><a href="services-auto.html">Nos services</a></li>
+                <li><a href="quote.html">Devis</a></li>
+                <li><a href="testimonials.html">Témoignages</a></li>
+                <li><a href="blog.html">Blog</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="page-hero">
+            <h1>Contactez Votre Agence d'Assurance</h1>
+            <p>Nous sommes là pour répondre à toutes vos questions et vous accompagner dans vos démarches d'assurance.</p>
+        </section>
+
+        <section class="section-padded">
+            <div class="contact-content-grid">
+                <div class="contact-info">
+                    <h2>Nos Coordonnées</h2>
+                    <p>N'hésitez pas à nous contacter par téléphone, email ou à nous rendre visite à notre agence. Notre équipe est prête à vous écouter et vous conseiller.</p>
+                    <ul>
+                        <li><strong>Adresse :</strong> G42V+994, Tamaris, Casablanca, Maroc</li>
+                        <li><strong>Téléphone :</strong> <a href="tel:+2125XXXYYYYY">+212 5XX XXX XXXX</a></li>
+                        <li><strong>Email :</strong> <a href="mailto:contact@votreagence.ma">contact@axa-tamaris.ma</a></li>
+                        <li><strong>Horaires :</strong> Du Lundi au Vendredi, de 9h00 à 18h00</li>
+                    </ul>
+                    <div class="social-links" style="text-align: left; margin-top: 30px;">
+                        <p style="text-align: left; font-weight: bold; color: #004A8F;">Suivez-nous :</p>
+                        <a href="https://www.facebook.com/VotreAgenceAssurance" target="_blank" style="margin-right: 15px;">Facebook</a>
+                        <a href="https://www.linkedin.com/company/VotreAgenceAssurance" target="_blank">LinkedIn</a>
+                    </div>
+                </div>
+
+                <div class="contact-form-container">
+                    <h2>Envoyez-nous un message</h2>
+<form id="contact-form" action="server/process_contact.php" method="POST">
+                        <div class="form-group">
+                            <label for="nom">Votre Nom Complet :</label>
+                            <input type="text" id="nom" name="nom" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email">Votre Email :</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="message">Votre Message :</label>
+                            <textarea id="message" name="message" rows="7" required></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <input type="submit" value="Envoyer mon message" class="btn-primary">
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <div class="map-container">
+                <h2>Où nous trouver ?</h2>
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d588.1401684108688!2d-7.8567124708233!3d33.50077323156059!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xda8815abb7a61fb%3A0xf92b9a9ee1e58b9e!2sAssurances%20tamaris!5e0!3m2!1sfr!2sma!4v1752674422840!5m2!1sfr!2sma" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                <p style="text-align: center; margin-top: 15px;">Nous sommes situés à TAMARIS-CASABLANCA. Venez nous rendre visite !</p>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <p>© 2025 AXA ASSURANCE TAMARIS. Tous droits réservés.</p>
+            <p><a href="privacy.html">Politique de confidentialité</a> | <a href="legal.html">Mentions légales</a></p>
+            <div class="social-links">
+                <a href="#" target="_blank">Facebook</a>
+                <a href="#" target="_blank">LinkedIn</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

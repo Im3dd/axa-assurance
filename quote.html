@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Demander un Devis - AXA ASSURANCE TAMARIS</title>
+    <meta name="description" content="Obtenez un devis gratuit et personnalisé pour votre assurance auto, moto, camion ou remorque en quelques minutes.">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Styles spécifiques au formulaire de devis */
+        .quote-form-section {
+            padding: 60px 20px;
+            max-width: 800px;
+            margin: 40px auto;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            text-align: left; /* Aligne le contenu du formulaire à gauche */
+        }
+        .quote-form-section h1 {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #555;
+        }
+        .form-group input[type="text"],
+        .form-group input[type="email"],
+        .form-group input[type="tel"],
+        .form-group select,
+        .form-group textarea {
+            width: calc(100% - 20px); /* 100% moins le padding */
+            padding: 12px;
+            border: 1px solid #DDD;
+            border-radius: 5px;
+            font-size: 1rem;
+            box-sizing: border-box; /* Inclut le padding et la bordure dans la largeur */
+        }
+        .form-group textarea {
+            resize: vertical; /* Permet de redimensionner verticalement */
+            min-height: 100px;
+        }
+        .form-group input[type="submit"] {
+            width: auto;
+            display: block;
+            margin: 30px auto 0 auto; /* Centre le bouton */
+            cursor: pointer;
+            border: none;
+        }
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #0066CC; /* Bordure bleue au focus */
+            box-shadow: 0 0 5px rgba(0, 102, 204, 0.3);
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">
+                <img src="logo AXA.png" alt="AXA ASSURANCE TAMARIS Logo" style="width: 100px;">
+              </div>
+            <a href="index.html" class="logo">AXA ASSURANCE TAMARIS</a>
+            <ul>
+                <li><a href="index.html">Accueil</a></li>
+                <li><a href="about.html">À propos de nous</a></li>
+                <li><a href="services-auto.html">Nos services</a></li>
+                <li><a href="quote.html">Devis</a></li>
+                <li><a href="testimonials.html">Témoignages</a></li>
+                <li><a href="blog.html">Blog</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="quote-form-section">
+            <h1>Demandez votre devis personnalisé</h1>
+            <p style="text-align: center;">Remplissez le formulaire ci-dessous pour obtenir une proposition d'assurance adaptée à votre véhicule et à vos besoins.</p>
+
+<form id="quote-form" action="server/process_quote.php" method="POST">
+                <div class="form-group">
+                    <label for="nom">Nom Complet :</label>
+                    <input type="text" id="nom" name="nom" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email :</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="telephone">Téléphone :</label>
+                    <input type="tel" id="telephone" name="telephone">
+                </div>
+
+                <div class="form-group">
+                    <label for="type_vehicule">Type de Véhicule :</label>
+                    <select id="type_vehicule" name="type_vehicule" required>
+                        <option value="">-- Sélectionnez un type --</option>
+                        <option value="auto">Voiture</option>
+                        <option value="moto">Moto / Scooter</option>
+                        <option value="camion">Camion / Véhicule Utilitaire</option>
+                        <option value="remorque">Remorque / Caravane</option>
+                        <option value="autre">Autre (précisez dans le message)</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="marque">Marque du véhicule :</label>
+                    <input type="text" id="marque" name="marque">
+                </div>
+
+                <div class="form-group">
+                    <label for="modele">Modèle du véhicule :</label>
+                    <input type="text" id="modele" name="modele">
+                </div>
+
+                <div class="form-group">
+                    <label for="annee">Année de mise en circulation :</label>
+                    <input type="text" id="annee" name="annee" placeholder="Ex: 2020">
+                </div>
+
+                <div class="form-group">
+                    <label for="message">Votre message / Besoins spécifiques :</label>
+                    <textarea id="message" name="message" rows="5"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <input type="submit" value="Envoyer ma demande de devis" class="btn-primary">
+                </div>
+            </form>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 AXA ASSURANCE TAMARIS. Tous droits réservés.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
